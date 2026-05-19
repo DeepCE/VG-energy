@@ -149,7 +149,7 @@ def _build_feat(eps_obs, W=W_ROLL):
 
 
 # ===========================================================================
-# Fit + Simulate hold-out per ogni modello
+# Hold-out fit + simulate, one function per model
 # ===========================================================================
 
 def fit_simulate_garch_gauss(eps_train, T_test, n_sim, rng):

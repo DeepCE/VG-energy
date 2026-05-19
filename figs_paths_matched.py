@@ -44,9 +44,9 @@ HOLDOUT_FRAC = 0.70           # train fraction
 W_ROLL       = 100
 K_FIT        = 10
 N_TARGET     = 3              # matched paths required per market
-N_AMBIENT    = 8              # path "ensemble" grigi di sfondo
-MAX_SEEDS    = 200            # budget di tentativi per match
-SPIKE_FRAC   = 0.70           # |max sim| >= SPIKE_FRAC * |max obs| per match
+N_AMBIENT    = 8              # grey background "ensemble" paths
+MAX_SEEDS    = 200            # match-attempt budget
+SPIKE_FRAC   = 0.70           # match if |max sim| >= SPIKE_FRAC * |max obs|
 AMBIENT_MAX  = 1.5            # ambient: |max sim| <= AMBIENT_MAX * |max obs|
 
 
@@ -265,7 +265,7 @@ def plot_panel(ax, m, eps_obs_train, eps_test, matched, ambient):
 
     ax.axhline(0, color="black", lw=0.4, zorder=2)
     ax.set_xlim(0, T_test - 1)
-    # Asse y fissato al max(matched, observed) con margine 15%
+    # y-axis fixed at max(matched, observed) with a 15% margin
     matched_max = max([m[2] for m in matched]) if matched else obs_max
     y_lim = max(obs_max, matched_max) * 1.15
     ax.set_ylim(-y_lim, y_lim)

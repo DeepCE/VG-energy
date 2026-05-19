@@ -177,7 +177,7 @@ def draw_arc_nvg(ax, eps_window, color_palette="plasma",
     eps_max = np.abs(eps_window).max()
 
     # --- Bars (innovations) ---------------------------------------------------
-    bar_height_scale = 0.55  # barre confinate sotto, archi tutto lo spazio sopra
+    bar_height_scale = 0.55  # bars confined to the lower half; arcs fill the upper
     ax.bar(np.arange(N), eps_window * bar_height_scale,
            width=0.78,
            color=["crimson" if v > 0 else "steelblue" for v in eps_window],
@@ -197,13 +197,13 @@ def draw_arc_nvg(ax, eps_window, color_palette="plasma",
         if span < min_span:
             continue
         center = (i + j) / 2
-        # Altezza scalata: sqrt per dare più variabilità ai corti
+        # Sqrt-scaled height: more visual spread on short arcs
         height = arc_height_max * np.sqrt(span / N)
         # Color encode temporal distance
         c = cmap((span - min_span) / max(N - min_span, 1))
-        # Linewidth: archi lunghi più visibili
+        # Wider line for longer arcs (more visible)
         lw = 0.6 + 0.9 * (span / N)
-        # Alpha: archi corti più trasparenti per non saturare
+        # More transparent for short arcs (avoid saturation)
         alpha = 0.35 + 0.45 * (span / N)
         arc = Arc((center, arc_baseline),
                   width=span, height=height,

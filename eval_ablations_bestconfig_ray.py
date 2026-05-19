@@ -460,7 +460,7 @@ def main():
     t0 = time.time()
     jobs = []
 
-    # global_sas: no grid — one task per market, variant/k irrilevanti (placeholder)
+    # global_sas: no grid -- one task per market; variant/k are placeholders
     for market in MARKETS:
         jobs.append((market, 'global_sas', 'AGG-MEAN', 10))
 

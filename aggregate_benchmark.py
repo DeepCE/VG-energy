@@ -203,8 +203,12 @@ def write_mae_table(df_b, df_nvg):
 
 def make_acf_figure(full):
     """4 sub-panels (one per market); curves = models + observed.
-    full = dict {(market, model): cov}, cov contiene 'acfs_med' etc."""
-    # Carico anche NVG-SAS ACF arrays
+
+    ``full = {(market, model): cov}``, where ``cov`` contains ``'acfs_med'``
+    and similar keys.
+    """
+    # Also load NVG-SAS ACF arrays
+
     nvg_acf = {}
     for m in MARKETS:
         f = NVG_DIR / f'{m}_acf_all.npy'
@@ -214,7 +218,7 @@ def make_acf_figure(full):
         else:
             nvg_acf[m] = None
 
-    # Observed ACF (ricalcolato da innovazioni)
+    # Observed ACF (recomputed from innovations)
     sys.path.insert(0, str(Path(__file__).parent))
     from preprocessing import preprocess
     from innovations import compute_innovations, ALPHA_TCN
@@ -246,7 +250,7 @@ def make_acf_figure(full):
     for m, ax in layout:
         # Observed
         ax.plot(lags, obs_acf[m], 'k-', lw=2.0, label='Observed', zorder=10)
-        # NVG-SAS (rosso, spesso)
+        # NVG-SAS (red, thick)
         if nvg_acf.get(m) is not None:
             ax.plot(lags, nvg_acf[m], color=colors['NVG-SAS'], lw=1.6,
                     label='NVG-SAS', zorder=9)
@@ -264,7 +268,7 @@ def make_acf_figure(full):
         if ax in axes[:, 0]:
             ax.set_ylabel(r'ACF($\varepsilon_t^2$)')
 
-    # Legenda esterna sotto
+    # External legend at the bottom
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc='lower center', ncol=8, fontsize=9,
                bbox_to_anchor=(0.5, -0.02))

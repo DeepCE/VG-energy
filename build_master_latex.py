@@ -1,7 +1,7 @@
-"""
-Genera le due tabelle LaTeX:
-- tab_master_pass.tex   (binaria, per Sec. 5)
-- tab_master_detail.tex (numerica, per Appendice)
+"""Generate the two master LaTeX tables:
+
+- ``tab_master_pass.tex``   -- binary pass/fail summary (paper Sec. 5)
+- ``tab_master_detail.tex`` -- numeric detail table (appendix)
 """
 
 import os

@@ -51,7 +51,7 @@ def _ul_png(client, png_bytes, key):
 
 
 # ---------------------------------------------------------------------------
-# SAS helpers (stessi di sas_4markets_job.py)
+# SAS helpers (same as in sas_4markets_job.py)
 # ---------------------------------------------------------------------------
 
 def _sas_logpdf(x, ell, eps, delta):
