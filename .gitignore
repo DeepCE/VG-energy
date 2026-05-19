@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment / credentials
+.env
+.envrc
+*.pem
+*.key
+*.crt
+credentials.json
+.aws/
+.minio/
+secrets/
+
+# Logs / temp
+*.log
+logs/
+*.tmp
+tmp/
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Archive / scratch
+_archive/
+scratch/
+sandbox/
+
+# Note: results/*.npy and results/*.csv are intentionally tracked: they are
+# the cached arrays required to regenerate the paper figures and tables
+# without MinIO / Ray access. Large transient outputs (Ray driver logs,
+# Monte Carlo dumps not under results/) remain ignored above.
